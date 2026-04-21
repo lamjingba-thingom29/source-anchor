@@ -1,0 +1,12 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Chrome related
+*.crx
+*.pem
+
+# Local node/temp
+node_modules/
+.env
+.local

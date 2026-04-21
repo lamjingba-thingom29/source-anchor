@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Source-Anchor",
+  "version": "1.1",
+  "description": "Save snippets and pages instantly with intelligent YouTube timestamp anchoring.",
+  "icons": {
+    "16": "icon.svg",
+    "32": "icon.svg",
+    "48": "icon.svg",
+    "128": "icon.svg"
+  },
+  "permissions": ["contextMenus", "storage", "scripting"],
+  "host_permissions": ["*://*.youtube.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.svg",
+      "32": "icon.svg",
+      "48": "icon.svg",
+      "128": "icon.svg"
+    }
+  }
+}
