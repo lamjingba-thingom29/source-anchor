@@ -1,26 +1,60 @@
 {
   "manifest_version": 3,
   "name": "Source-Anchor",
-  "version": "1.1",
-  "description": "Save snippets and pages instantly with intelligent YouTube timestamp anchoring.",
+  "version": "2.0.0",
+  "description": "Save research snippets, pages, YouTube timestamps, and PDF/article anchors with structured metadata.",
   "icons": {
-    "16": "icon.svg",
-    "32": "icon.svg",
-    "48": "icon.svg",
-    "128": "icon.svg"
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
   },
-  "permissions": ["contextMenus", "storage", "scripting"],
-  "host_permissions": ["*://*.youtube.com/*"],
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "downloads",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
   "background": {
     "service_worker": "background.js"
   },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
-      "16": "icon.svg",
-      "32": "icon.svg",
-      "48": "icon.svg",
-      "128": "icon.svg"
+      "16": "icon.png",
+      "32": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "commands": {
+    "save-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Save the current page to Source-Anchor"
+    },
+    "save-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+X"
+      },
+      "description": "Save the current selection to Source-Anchor"
     }
   }
 }

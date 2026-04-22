@@ -1,31 +1,77 @@
-# Source-Anchor: The Knowledge Engine for Autodidacts
+# Source-Anchor
 
-**Source-Anchor** is a privacy-first browser extension designed for high-stakes independent learning. It bridges the gap between digital content (YouTube, PDFs, research papers) and structured knowledge management.
+**Source-Anchor** is a privacy-first Chrome extension for students and researchers who need more than bookmarks. It captures structured anchors from pages, articles, YouTube videos, and PDFs, then keeps them searchable in local storage.
 
-Built for the **Sovereign Research Lab** ecosystem, it allows students and researchers to capture context-aware snippets without breaking their "Deep Work" flow.
+Built for an independent Pearson Edexcel IAL workflow, it closes the gap between content consumption and reusable notes.
 
-## 🚀 "Nuclear" Features
+## What It Does
 
-- **Intelligent YouTube Anchoring:** Automatically captures current video timestamps (`&t=...`) when saving notes from educational videos.
-- **Contextual Search:** A high-performance local filter to navigate hundreds of saved study formulas or definitions instantly.
-- **Auto-Suggest Renaming:** Native browser integration that pre-fills metadata based on page headlines, allowing for rapid organization.
-- **Dark Mode Optimized:** A "Sovereign" UI designed for late-night research sessions in high-contrast environments.
-- **[Upcoming] Beast-Sync:** Direct integration with a local Raspberry Pi 5 node for immutable data storage.
+- Saves full-page anchors and text selections.
+- Captures YouTube timestamps automatically.
+- Detects article-style pages and stores metadata like author and description when available.
+- Preserves PDF page anchors when the URL exposes a `#page=` fragment.
+- Adds tags and source types so anchors can be filtered instead of dumped into one pile.
+- Detects duplicates and updates existing anchors instead of blindly creating noise.
+- Exports anchors as JSON for backup and Markdown for portfolio/blog workflows.
+- Supports keyboard shortcuts and visible popup actions, not just context menus.
 
-## 🛠 Why this exists?
+## Before / After
 
-Traditional bookmarking tools are designed for casual browsing. As an autodidact mastering the **Pearson Edexcel IAL** curriculum independently, I found a critical "broken link" between video explanations (like Bicen Maths) and my study notes. I built Source-Anchor to serve as the front-end for my personal research laboratory.
+**Before Source-Anchor**
+- Watch a Bicen Maths or CS lesson.
+- Copy a useful line into random notes.
+- Lose the exact timestamp, source context, and topic label a week later.
 
-## 📦 Installation
+**After Source-Anchor**
+- Save the exact selection or page in one action.
+- Keep the YouTube timestamp or PDF page reference.
+- Label it with tags that fit your own workflow.
+- Find it later with search, tags, and filters.
+
+## Current Workflow
+
+1. Open any study source.
+2. Save with:
+   - the popup buttons,
+   - the context menu,
+   - or keyboard shortcuts.
+3. Review the captured metadata in the save window.
+4. Add tags.
+5. Search, filter, export, or refine anchors later.
+
+## Keyboard Shortcuts
+
+- `Alt+Shift+S`: Save current page
+- `Alt+Shift+X`: Save current selection
+
+These can be changed from Chrome's extension shortcut settings.
+
+## Installation
 
 1. Clone this repository.
-2. Open Chrome and navigate to `chrome://extensions`.
-3. Enable **Developer Mode** (top right).
-4. Click **Load unpacked** and select this directory.
+2. Open `chrome://extensions`.
+3. Enable **Developer Mode**.
+4. Click **Load unpacked**.
+5. Select this directory.
 
-## 📜 License
+## Roadmap
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+- Demo GIF / short walkthrough video
+- Chrome Web Store packaging
+- Richer PDF anchoring beyond URL page fragments
+- Optional sync to a local Raspberry Pi node
 
----
-*Developed by an Autodidact Engineer using a Raspberry Pi 5 (16GB) Workstation.*
+## Why This Helps the Portfolio
+
+This is not just a browser extension. It is evidence of a specific problem-solving loop:
+
+- identify friction in a real learning system,
+- build a tool that removes the friction,
+- document the design decisions,
+- and ship something other people can test.
+
+That story is stronger than just saying "I made a Chrome extension."
+
+## License
+
+MIT. See [LICENSE](LICENSE).

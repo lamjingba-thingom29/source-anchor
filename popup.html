@@ -1,95 +1,273 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="icon.png">
   <style>
-  :root {
-    --bg-color: #ffffff;
-    --text-color: #333333;
-    --accent: #2563EB;
-    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  }
+    :root {
+      --bg-color: #ffffff;
+      --surface: #f6f8fc;
+      --text-color: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --border: #dbe3f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
 
-  body.dark {
-    --bg-color: #1a1a1a;
-    --text-color: #e0e0e0;
-    --accent: #60a5fa;
-  }
+    body.dark {
+      --bg-color: #0f172a;
+      --surface: #15203a;
+      --text-color: #e5eefc;
+      --muted: #9fb0cc;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.18);
+      --border: #2b3b5c;
+      --shadow: 0 10px 24px rgba(2, 6, 23, 0.35);
+    }
 
-  body {
-    width: 320px;
-    margin: 0;
-    padding: 16px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg-color);
-    color: var(--text-color);
-    transition: background 0.2s, color 0.2s;
-  }
+    body {
+      width: 360px;
+      margin: 0;
+      padding: 16px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      box-sizing: border-box;
+    }
 
-  .header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-  .header img { width: 24px; height: 24px; }
-  .header h2 { margin: 0; font-size: 18px; color: var(--accent); }
+    .header,
+    .toolbar,
+    .nav,
+    .filters,
+    .settings-actions,
+    .controls,
+    .save-actions {
+      display: flex;
+      gap: 8px;
+    }
 
-  .nav { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ddd; display: flex; gap: 10px; }
-  .nav button { background: none; border: none; cursor: pointer; color: #888; font-weight: 600; padding: 4px 0; }
-  .nav button.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
-  
-  .hidden { display: none; }
+    .header {
+      align-items: center;
+      margin-bottom: 14px;
+    }
 
-  .item { 
-    background: rgba(0,0,0,0.03); 
-    padding: 12px; 
-    border-radius: 8px; 
-    margin-bottom: 12px;
-    box-shadow: var(--shadow);
-  }
+    .header img {
+      width: 28px;
+      height: 28px;
+    }
 
-  body.dark .item { background: rgba(255,255,255,0.05); }
+    .header-text {
+      flex: 1;
+    }
 
-  p { margin: 0 0 8px 0; font-size: 14px; line-height: 1.4; }
-  
-  small { display: block; color: #888; font-size: 11px; }
-  body.dark small { color: #aaa; }
+    .header h2,
+    .header p,
+    h3 {
+      margin: 0;
+    }
 
-  a { color: var(--accent); text-decoration: none; font-weight: 500; }
-  a:hover { text-decoration: underline; }
-  
-  .controls { margin-top: 10px; display: flex; gap: 8px; }
-  
-  button { 
-    cursor: pointer; 
-    border: none; 
-    border-radius: 4px; 
-    padding: 4px 8px; 
-    font-size: 12px; 
-    background: #e0e0e0;
-  }
-  
-  button:hover { opacity: 0.8; }
-</style>
+    .header p,
+    small,
+    .meta {
+      color: var(--muted);
+    }
+
+    .toolbar,
+    .nav,
+    .filters,
+    .settings-actions,
+    .save-actions {
+      margin-bottom: 12px;
+    }
+
+    .toolbar button,
+    .nav button,
+    .settings-actions button,
+    .controls button,
+    .save-actions button,
+    .import-label {
+      flex: 1;
+    }
+
+    button,
+    select,
+    input,
+    textarea,
+    .import-label {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      background: var(--surface);
+      color: var(--text-color);
+      box-sizing: border-box;
+      font: inherit;
+    }
+
+    button,
+    .import-label {
+      cursor: pointer;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .nav button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #search-bar {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .filters select {
+      min-width: 0;
+    }
+
+    .item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .item-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .item-content {
+      white-space: pre-wrap;
+      line-height: 1.45;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 88px;
+      resize: vertical;
+      margin-bottom: 8px;
+    }
+
+    .settings-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .settings-group label {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    #status {
+      min-height: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    #import-file {
+      display: none;
+    }
+  </style>
 </head>
 <body>
   <div class="header">
-    <img src="icon.svg" alt="Source-Anchor Icon">
-    <h2>Source-Anchor</h2>
+    <img src="icon.png" alt="Source-Anchor icon">
+    <div class="header-text">
+      <h2>Source-Anchor</h2>
+      <p>Study anchors with structure, search, and export.</p>
+    </div>
+  </div>
+
+  <div class="save-actions">
+    <button id="save-page-btn" class="primary">Save Page</button>
+    <button id="save-selection-btn">Save Selection</button>
   </div>
 
   <div class="nav">
-    <button id="show-list">Anchors</button> | <button id="show-settings">Settings</button>
+    <button id="show-list">Anchors</button>
+    <button id="show-settings">Settings</button>
   </div>
 
   <div id="list-view">
-    <input type="text" id="search-bar" placeholder="Search anchors..." style="width: 100%; padding: 8px; margin-bottom: 15px; border-radius: 4px; border: 1px solid #ddd; box-sizing: border-box; background: var(--bg-color); color: var(--text-color);">
-    <h3>Saved Anchors</h3>
+    <input type="text" id="search-bar" placeholder="Search title, notes, tags, subject...">
+    <div class="filters">
+      <select id="type-filter">
+        <option value="">All types</option>
+        <option value="youtube">YouTube</option>
+        <option value="pdf">PDF</option>
+        <option value="article">Article</option>
+        <option value="page">Page</option>
+      </select>
+    </div>
     <div id="list"></div>
   </div>
 
   <div id="settings-view" class="hidden">
-    <h3>Settings</h3>
-    <label><input type="checkbox" id="theme-toggle"> Dark Mode</label><br><br>
-    <label><input type="checkbox" id="prompt-toggle"> Prompt to Rename on Save</label>
-    <p><small>If on, you'll be asked to name the item when saving.</small></p>
+    <div class="settings-group">
+      <h3>Appearance</h3>
+      <label><input type="checkbox" id="theme-toggle"> Dark mode</label>
+    </div>
+
+    <div class="settings-group">
+      <h3>Saving</h3>
+      <label><input type="checkbox" id="confirm-save-toggle"> Ask before saving</label>
+      <p><small>If off, Source-Anchor saves immediately using the captured page title, selection, tags, and metadata.</small></p>
+    </div>
+
+    <div class="settings-group">
+      <h3>Data</h3>
+      <p><small>Export for backup, import to merge anchors, or move your notes into other tools.</small></p>
+      <div class="settings-actions">
+        <button id="export-json-btn">Export JSON</button>
+        <button id="export-markdown-btn">Export Markdown</button>
+      </div>
+      <label class="import-label" for="import-file">Import JSON</label>
+      <input type="file" id="import-file" accept="application/json">
+    </div>
+
+    <div class="settings-group">
+      <h3>Shortcuts</h3>
+      <p><small>`Alt+Shift+S` saves the page. `Alt+Shift+X` saves the current selection.</small></p>
+    </div>
   </div>
+
+  <div id="status" aria-live="polite"></div>
 
   <script src="popup.js"></script>
 </body>
