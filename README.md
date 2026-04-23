@@ -1,77 +1,110 @@
-# Source-Anchor
+  # Source-Anchor
 
-**Source-Anchor** is a privacy-first Chrome extension for students and researchers who need more than bookmarks. It captures structured anchors from pages, articles, YouTube videos, and PDFs, then keeps them searchable in local storage.
+  Source-Anchor is a privacy-first Chrome extension for capturing useful information without losing the original source context.
 
-Built for an independent Pearson Edexcel IAL workflow, it closes the gap between content consumption and reusable notes.
+  It helps you save and retrieve snippets, pages, YouTube timestamps, articles, and PDFs in a structured way, so useful information does not disappear into
+  bookmarks, random notes, or forgotten tabs.
 
-## What It Does
+  ## Why I Built It
 
-- Saves full-page anchors and text selections.
-- Captures YouTube timestamps automatically.
-- Detects article-style pages and stores metadata like author and description when available.
-- Preserves PDF page anchors when the URL exposes a `#page=` fragment.
-- Adds tags and source types so anchors can be filtered instead of dumped into one pile.
-- Detects duplicates and updates existing anchors instead of blindly creating noise.
-- Exports anchors as JSON for backup and Markdown for portfolio/blog workflows.
-- Supports keyboard shortcuts and visible popup actions, not just context menus.
+  The problem was simple: I would often find something useful in a tab, article, PDF, or YouTube video, then forget exactly where it came from later.
+  Bookmarks were too shallow, and normal notes usually broke the link back to the source.
 
-## Before / After
+  Source-Anchor was built to close that gap.
 
-**Before Source-Anchor**
-- Watch a Bicen Maths or CS lesson.
-- Copy a useful line into random notes.
-- Lose the exact timestamp, source context, and topic label a week later.
+  ## Features
 
-**After Source-Anchor**
-- Save the exact selection or page in one action.
-- Keep the YouTube timestamp or PDF page reference.
-- Label it with tags that fit your own workflow.
-- Find it later with search, tags, and filters.
+  - Save full pages and text selections
+  - Capture YouTube timestamps automatically
+  - Preserve PDF page anchors when available
+  - Detect article-style pages and store available metadata
+  - Organize anchors with tags and source types
+  - Search and filter saved anchors quickly
+  - Detect duplicates and update existing anchors cleanly
+  - Export anchors as JSON or Markdown
+  - Import JSON exports with backward-compatible normalization
+  - Choose between confirmation-before-save and instant save
+  - Store data locally for a privacy-first workflow
 
-## Current Workflow
+  ## How It Works
 
-1. Open any study source.
-2. Save with:
-   - the popup buttons,
-   - the context menu,
-   - or keyboard shortcuts.
-3. Review the captured metadata in the save window.
-4. Add tags.
-5. Search, filter, export, or refine anchors later.
+  Source-Anchor is designed around a simple loop:
 
-## Keyboard Shortcuts
+  1. Find useful information
+  2. Save it instantly
+  3. Add tags if needed
+  4. Retrieve it later with the original source intact
 
-- `Alt+Shift+S`: Save current page
-- `Alt+Shift+X`: Save current selection
+  ## Use Cases
 
-These can be changed from Chrome's extension shortcut settings.
+  - Save an important explanation from a YouTube lesson with the exact timestamp
+  - Save a useful line from an article without losing the article link
+  - Keep track of PDF references with page anchors where available
+  - Build a local research bank for study, writing, or independent learning
 
-## Installation
+  ## Installation
 
-1. Clone this repository.
-2. Open `chrome://extensions`.
-3. Enable **Developer Mode**.
-4. Click **Load unpacked**.
-5. Select this directory.
+  ### Option 1: GitHub Release
 
-## Roadmap
+  1. Go to the latest release
+  2. Download the release zip or source zip
+  3. Extract it
+  4. Open `chrome://extensions`
+  5. Enable **Developer Mode**
+  6. Click **Load unpacked**
+  7. Select the `source-anchor` folder
 
-- Demo GIF / short walkthrough video
-- Chrome Web Store packaging
-- Richer PDF anchoring beyond URL page fragments
-- Optional sync to a local Raspberry Pi node
+  ### Option 2: Clone the Repository
 
-## Why This Helps the Portfolio
+  1. Clone this repository
+  2. Open `chrome://extensions`
+  3. Enable **Developer Mode**
+  4. Click **Load unpacked**
+  5. Select this project folder
 
-This is not just a browser extension. It is evidence of a specific problem-solving loop:
+  ## Current Capabilities
 
-- identify friction in a real learning system,
-- build a tool that removes the friction,
-- document the design decisions,
-- and ship something other people can test.
+  - Page save
+  - Selection save
+  - YouTube timestamp anchoring
+  - Article/PDF-aware capture
+  - Tags and filtering
+  - Import/export
+  - Duplicate handling
+  - Dark mode
+  - Optional confirmation before save
 
-That story is stronger than just saying "I made a Chrome extension."
+  ## Product Direction
 
-## License
+  Source-Anchor is intended to become a lightweight, local-first research capture tool for serious learners, researchers, and knowledge workers.
 
-MIT. See [LICENSE](LICENSE).
+  Planned improvements include:
+  - Chrome Web Store release
+  - Demo media and onboarding polish
+  - Possible local sync workflows in the future
+
+  ## Privacy
+
+  Source-Anchor is designed to store anchors locally on the user’s device. It does not require an account, and it does not depend on a remote backend for
+  normal use.
+
+  ## Tech
+
+  - Chrome Extension
+  - Manifest V3
+  - JavaScript
+  - Local storage
+  - Native browser APIs
+
+  ## Why This Matters
+
+  This is not just a bookmarking utility. It is a tool built around a real workflow problem: preserving context while working online. The goal is to make
+  useful information easier to capture, organize, and return to without adding unnecessary friction.
+
+  ## Status
+
+  `v2.0.0` is the first polished public release.
+
+  ## License
+
+  MIT. See [LICENSE](LICENSE).
